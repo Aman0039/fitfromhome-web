@@ -1,0 +1,400 @@
+@import url('https://fonts.googleapis.com/css2?family=Joti+One&family=Mulish:ital,wght@0,200..1000;1,200..1000&family=Winky+Rough:ital,wght@0,300..900;1,300..900&display=swap');
+
+
+body {
+    margin: 0;
+    padding: 0;
+    height: 1000px;
+    scroll-behavior: smooth;
+    user-select: none;
+    background-color: rgb(201, 199, 199);
+
+    font-family: "Winky Rough", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 300;
+    font-style: normal;
+}
+
+canvas {
+    position: relative;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: 100vw;
+    height: 40vw;
+}
+
+#welcome-div {
+    margin-top: 6vw;
+    font-size: 2vw;
+    height: 10vh;
+    position: absolute;
+    top: 0;
+    left: 25vw;
+    z-index: 1;
+    width: 50vw;
+    padding-bottom: 3em;
+    color: rgb(215, 213, 213);
+    background-color: transparent;
+    text-align: center;
+}
+
+/* Here actual style of Welcome Page */
+
+nav {
+    height: 6vw;
+    position: fixed;
+    z-index: 2;
+    top:0;
+    align-items: center;
+    color: white;
+    margin-top: 0;
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    gap: 50%;
+    background-color: #000000;
+}
+
+nav h1 {
+    font-size: 3vw;
+    font-weight: 900;
+    padding-left: 2vw;
+}
+
+#login-btn {
+    height: 3.3vw;
+    width: 10vw;
+    margin-right: 2vw;
+    cursor: pointer;
+    border: none;
+    background-color: #e84c04;
+    border-radius: 1rem;
+    font-size: 1vw;
+    font-weight: 700;
+    transition: background-color 0.2s;
+}
+
+#login-btn:hover {
+    background-color: #5cf515;
+}
+
+/* --- Modal Overlay and Box --- */
+#modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+#modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+#modal-box {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    width: 90%;
+    max-width: 400px;
+    position: relative;
+    transform: scale(0.95);
+    transition: transform 0.3s ease;
+}
+
+#modal-overlay.active #modal-box {
+    transform: scale(1);
+}
+
+/* --- Close Button --- */
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #aaa;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close-btn:hover {
+    color: #333;
+}
+
+/* --- Form Styles --- */
+.form-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-container h2 {
+    margin-top: 0;
+    text-align: center;
+    color: #333;
+}
+
+.form-container label {
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+    color: #555;
+    font-weight: 600;
+}
+
+.form-container input {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.form-container button {
+    margin-top: 1.5rem;
+    padding: 12px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.form-container button:hover {
+    background-color: #218838;
+}
+
+#login-form {
+    display: flex;
+    flex-direction: column;
+}
+
+#login-form label {
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+#login-form input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+#signup-form {
+    display: flex;
+    flex-direction: column;
+
+    display: none;
+}
+
+#signup-form label {
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+#signup-form input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+/* --- Form Switcher --- */
+.form-switcher {
+    text-align: center;
+    margin-top: 1.5rem;
+    color: #555;
+}
+
+.form-switcher span {
+    color: #007bff;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.form-switcher span:hover {
+    text-decoration: underline;
+}
+
+
+/* Utility class to hide forms */
+.hidden {
+    display: none;
+}
+
+hr {
+    margin: 0;
+    margin-right: 80%;
+    margin-top: 5vw;
+    width: 20%;
+    height: 0.8vh;
+    background-color: black;
+    border: none;
+}
+
+footer {
+    margin: 0;
+    padding-bottom: 3vw;
+    text-align: center;
+    background-color: #353434;
+    color: white;
+}
+
+footer p {
+    margin: 0;
+}
+
+a {
+    color: white;
+    text-decoration: none;
+}
+
+#home-workout-img-1 {
+    position: static;
+    background-image: url('assets/home-workout-img1.jpg');
+    background-size: cover;
+    background-position: center;
+    border-radius: 3em;
+    height: 50vw;
+    width: 94%;
+    margin-top: 20px;
+    margin-left: 3%;
+
+}
+
+#main-section{
+    margin-top: 10vw;
+    text-align: center;
+}
+
+#main-section div {
+    display: inline-block;
+    margin-top: 2vw;
+}
+
+#main-section p {
+    font-size: 2vw;
+    color: #030303;
+    font-weight: 400;
+}
+
+#main-section h2 {
+    font-size: 3vw;
+    color: #52421a;
+    font-weight: bolder;
+}
+
+#about-us {
+    margin-top: 1px;
+    background-image: url('assets/about-us.jpg');
+    background-size: cover;
+    background-position: center;
+    border-radius: 5em;
+    height: 20vw;
+    width: 96%;
+    margin-left: 2%;
+
+}
+
+h2{
+    color: #b08c30;
+    font-weight: 500;
+}
+
+#our-mission-img {
+    width: 50vw;
+    height: 20vw;
+    background-image: url('assets/our-mission.jpg');
+    background-position: center;
+    background-image: cover;
+}
+#our-mission {
+    margin-top: 1px;
+   background-color: #28a745;
+    background-position: center;
+    border-radius: 5em;
+    height: 20vw;
+    width: 96%;
+    margin-left: 2%;
+}
+
+#our-mission-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('assets/our-mission.jpg');
+    background-size: cover;
+    background-position: center;
+    border-radius: 5em;
+    z-index: -1;
+}
+
+#our-vision {
+    margin-top: 10px;
+    color: white;
+    margin-top: 20px;
+    background-image: url('assets/about-us.jpg');
+    background-size: cover;
+    background-position: center;
+    border-radius: 5em;
+    height: 20vw;
+    width: 96%;
+    margin-left: 2%;
+}
+
+#our-values {
+    margin-top: 10px;
+    color: white;
+    margin-top: 20px;
+    background-image: url('assets/about-us.jpg');
+    background-size: cover;
+    background-position: center;
+    border-radius: 5em;
+    height: 20vw;
+    width: 96%;
+    margin-left: 2%;
+}
+
+#our-approach {
+    margin-top: 10px;
+    color: white;
+    margin-top: 20px;
+    background-image: url('assets/about-us.jpg');
+    background-size: cover;
+    background-position: center;
+    border-radius: 5em;
+    height: 20vw;
+    width: 96%;
+    margin-left: 2%;
+}
+
+#our-commitment {
+    margin-top: 10px;
+    color: white;
+    margin-top: 20px;
+    background-image: url('assets/about-us.jpg');
+    background-size: cover;
+    background-position: center;
+    border-radius: 5em;
+    height: 20vw;
+    width: 96%;
+    margin-left: 2%;
+}
